@@ -23,7 +23,7 @@ export const generateSalt = (): string => {
 };
 
 export async function importEncryptionKey(rawKeyB64: string): Promise<CryptoKey> {
-  return crypto.subtle.importKey("raw", b64ToBuf(rawKeyB64), { name: "AES-GCM" }, false, [
+  return crypto.subtle.importKey("raw", Buffer.from(b64ToBuf(rawKeyB64)), { name: "AES-GCM" }, false, [
     "encrypt",
     "decrypt",
   ]);
@@ -61,7 +61,7 @@ export async function deriveKeys(password: string, saltB64: string) {
   ]);
 
   const bits = await crypto.subtle.deriveBits(
-    { name: "PBKDF2", salt: b64ToBuf(saltB64), iterations: 100000, hash: "SHA-256" },
+    { name: "PBKDF2", salt: Buffer.from(b64ToBuf(saltB64)), iterations: 100000, hash: "SHA-256" },
     keyMaterial,
     512,
   );
@@ -101,9 +101,9 @@ export async function decryptEntry(
   iv: string,
 ): Promise<VaultCredentials> {
   const decrypted = await crypto.subtle.decrypt(
-    { name: "AES-GCM", iv: b64ToBuf(iv) },
+    { name: "AES-GCM", iv: Buffer.from(b64ToBuf(iv)) },
     key,
-    b64ToBuf(encryptedData),
+    Buffer.from(b64ToBuf(encryptedData)),
   );
   return JSON.parse(new TextDecoder().decode(decrypted));
 }
