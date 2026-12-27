@@ -34,3 +34,4 @@ A clean, modular, dark-mode, mobile-responsive Password Manager built with Next.
 # CalmVault
 # CalmVault
 # CalmVault
+# CalmVault
