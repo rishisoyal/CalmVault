@@ -28,10 +28,3 @@ A clean, modular, dark-mode, mobile-responsive Password Manager built with Next.
    ```bash
    npm run dev
    ```
-# CalmVault
-# CalmVault
-# CalmVault
-# CalmVault
-# CalmVault
-# CalmVault
-# CalmVault
